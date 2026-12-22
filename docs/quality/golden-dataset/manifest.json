@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "status": "preparation",
+  "target_size": 50,
+  "minimum_target": 30,
+  "approved_examples": 0,
+  "synthetic_fixture_excluded": true,
+  "labels": {
+    "theme": ["delivery", "quality", "packaging", "product_match", "customer_service", "other"],
+    "sentiment": ["negative", "neutral", "positive", "mixed"],
+    "severity": ["low", "medium", "high", "unknown"],
+    "suspicious": [false, true]
+  },
+  "requirements": [
+    "Each approved example has documented consent or permitted public source.",
+    "PII and order identifiers are removed.",
+    "Two independent annotators exist for adjudication.",
+    "Train/dev/test are split without duplicated text.",
+    "Synthetic fixture in data/synthetic-reviews.jsonl is not included."
+  ]
+}

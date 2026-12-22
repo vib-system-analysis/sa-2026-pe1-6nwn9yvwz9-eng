@@ -1,0 +1,25 @@
+version: 1
+architecture:
+  source: docs/architecture/c4-container.puml
+  forbiddenDependencies:
+    - from: frontend
+      to: llm
+      reason: Browser must not have model credentials
+    - from: database
+      to: internet
+      reason: Database must not initiate external calls
+    - from: model_adapter
+      to: publication_api
+      reason: Generation must not publish
+  requiredBoundaries:
+    - ingress: api
+    - model: model_adapter
+    - data: database
+    - human_confirmation: frontend
+  allowedEdges:
+    - [frontend, api]
+    - [api, database]
+    - [api, job_queue]
+    - [job_queue, model_adapter]
+    - [model_adapter, job_queue]
+    - [eval_runner, golden_dataset]

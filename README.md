@@ -24,6 +24,15 @@
 
 Публичный URL пока не настроен. Интервью и реальные эксперименты не проводились; синтетические примеры в `data/` не являются эталонной выборкой.
 
+## Лабораторная 2
+
+Артефакты проектирования собраны по ролям команды:
+
+- **Product / VO:** [use cases as-code](docs/use-cases/), [роадмап](docs/roadmap.md), [глоссарий v2](docs/glossary.md), [принятые ADR](docs/adr/).
+- **AI Engineer:** [AI-пайплайн](docs/ai-pipeline.md), [решение по модели](docs/model-candidates.md), [эксперимент](docs/experiments/lab2.md), [контракт AI API](api/openapi.yaml).
+- **Delivery:** [C4 и aact](docs/architecture/), [прототип UI](frontend/prototype/), [ERD](database/erd.puml), [схема БД](database/schema.sql), [Compose](compose.dev.yml).
+- **Quality & Safety:** [DoD](docs/quality/dod.md), [golden dataset v1](docs/quality/golden-dataset/), [тест-план](docs/quality/test-plan.md), [модель угроз](docs/quality/threat-model.md).
+
 ## Быстрый старт
 
 Требуется Node.js 22 или новее. Для контейнерного запуска также нужны Docker Engine и Docker Compose.
