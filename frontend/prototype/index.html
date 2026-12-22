@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Review Analyzer — прототип</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>AI Review Analyzer</h1>
+      <section aria-labelledby="upload-title">
+        <h2 id="upload-title">1. Загрузить отзывы</h2>
+        <label for="source">Источник</label>
+        <input id="source" value="Разрешенный экспорт — товар ОС-100" />
+        <label for="reviews">JSON до 100 отзывов</label>
+        <textarea id="reviews">[{"id":"r-001","text":"Посылка пришла через 8 дней"}]</textarea>
+        <button id="analyze" type="button">Проанализировать</button>
+      </section>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">2. Приоритетные проблемы</h2>
+        <div id="status" role="status">Готово к загрузке</div>
+        <table>
+          <thead><tr><th>Проблема</th><th>Частота</th><th>Тяжесть</th><th>Неопределенность</th></tr></thead>
+          <tbody id="problems"></tbody>
+        </table>
+      </section>
+      <section aria-labelledby="draft-title">
+        <h2 id="draft-title">3. Черновик ответа</h2>
+        <textarea id="draft" readonly>Черновик появится после выбора проблемы.</textarea>
+        <button type="button" disabled>Опубликовать</button>
+        <span>Кнопка публикации отсутствует в MVP.</span>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

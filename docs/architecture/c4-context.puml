@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+title AI Review Analyzer - System Context
+Person(manager, "Менеджер продавца", "Проверяет частые и опасные проблемы")
+System(analyzer, "AI Review Analyzer", "Группирует отзывы и предлагает проверяемые приоритеты")
+System_Ext(marketplace, "Кабинет маркетплейса", "Источник отзывов")
+System_Ext(model, "LLM provider / Ollama", "Классификация и группировка")
+System_Ext(ticketing, "Task tracker", "Внешняя задача ручной проверки")
+Rel(manager, analyzer, "Загружает разрешенный набор, подтверждает приоритеты")
+Rel(marketplace, manager, "Предоставляет отзывы через ручной экспорт")
+Rel(analyzer, model, "Отправляет обезличенный текст чанками")
+Rel(manager, ticketing, "Создает задачу вручную")
+@enduml

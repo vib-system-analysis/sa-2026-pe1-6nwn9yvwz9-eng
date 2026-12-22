@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+title AI Review Analyzer - Containers
+Person(manager, "Менеджер")
+System_Boundary(analyzer, "AI Review Analyzer") {
+  Container(web, "Web prototype", "HTML/JS", "Загрузка, просмотр кластеров, черновики")
+  Container(api, "API", "Node.js", "Валидация, jobs, model adapter")
+  ContainerDb(db, "PostgreSQL", "SQL", "Пакеты, отзывы, кластеры, audit metadata")
+  Container(queue, "Job queue", "PostgreSQL table", "Повторяемая обработка чанков")
+  Container(eval, "Eval runner", "Node.js/Python", "Golden dataset и пороги")
+}
+System_Ext(model, "LLM", "Ollama or cloud API")
+Rel(manager, web, "HTTPS")
+Rel(web, api, "JSON/HTTPS")
+Rel(api, db, "SQL")
+Rel(api, queue, "Insert/read jobs")
+Rel(queue, model, "Chunk request")
+Rel(model, queue, "Structured result")
+Rel(eval, db, "Test only")
+@enduml

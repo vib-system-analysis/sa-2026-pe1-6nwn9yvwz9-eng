@@ -1,0 +1,66 @@
+@startuml
+hide circle
+entity review_batches {
+  * id : uuid
+  --
+  source_label
+  status
+  review_count
+  created_at
+}
+entity reviews {
+  * id : text
+  --
+  batch_id : uuid
+  text_hash
+  text
+  product_sku
+  published_at
+}
+entity analysis_jobs {
+  * id : uuid
+  --
+  batch_id : uuid
+  chunk_index
+  status
+  prompt_version
+  model_digest
+  attempts
+  error_code
+}
+entity problems {
+  * id : uuid
+  --
+  batch_id : uuid
+  theme
+  frequency
+  severity
+  uncertainty
+  evidence_ids
+}
+entity response_drafts {
+  * id : uuid
+  --
+  batch_id : uuid
+  source_review_id : text
+  text
+  status
+  prompt_version
+  created_at
+}
+entity audit_events {
+  * id : bigint
+  --
+  batch_id : uuid
+  actor
+  action
+  details
+  created_at
+}
+review_batches ||--o{ reviews
+review_batches ||--o{ analysis_jobs
+review_batches ||--o{ problems
+review_batches ||--o{ response_drafts
+reviews ||--o{ response_drafts
+review_batches o--o{ audit_events
+@enduml
