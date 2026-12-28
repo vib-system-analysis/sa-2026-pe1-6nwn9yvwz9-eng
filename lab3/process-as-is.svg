@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1740" viewBox="0 0 1440 1740">
+  <rect width="1440" height="1740" fill="#fff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="message" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <style>
+    .lane{fill:#f8fafc;stroke:#64748b;stroke-width:2}.support{fill:#f0f9ff}.market{fill:#faf5ff}
+    .box{fill:#fff;stroke:#334155;stroke-width:2}.gateway{fill:#fff;stroke:#334155;stroke-width:2}
+    .line{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#arrow)}
+    .messageLine{fill:none;stroke:#7c3aed;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#message)}
+    .text{font-family:Arial,sans-serif;font-size:15px;fill:#0f172a}
+    .small{font-family:Arial,sans-serif;font-size:13px;fill:#475569}
+    .title{font-family:Arial,sans-serif;font-size:24px;font-weight:bold;fill:#0f172a}
+    .laneTitle{font-family:Arial,sans-serif;font-size:17px;font-weight:bold;fill:#1e293b}
+    .artifact{fill:#fffbeb;stroke:#b45309;stroke-width:1.5}
+  </style>
+
+  <text x="36" y="40" class="title">Процесс as-is: ручной разбор отзывов</text>
+  <text x="36" y="66" class="small">Один desk-walkthrough синтетического набора; модель не подтверждена наблюдением за реальным продавцом</text>
+
+  <rect x="30" y="85" width="790" height="1620" class="lane"/>
+  <rect x="820" y="85" width="300" height="1620" class="lane support"/>
+  <rect x="1120" y="85" width="290" height="1620" class="lane market"/>
+  <text x="52" y="115" class="laneTitle">Менеджер продавца</text>
+  <text x="842" y="115" class="laneTitle">Сотрудник поддержки</text>
+  <text x="1142" y="115" class="laneTitle">Внешний шаг</text>
+  <text x="1142" y="138" class="small">человек / кабинет площадки</text>
+
+  <circle cx="400" cy="160" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="400" y="166" text-anchor="middle" class="text">S</text>
+  <text x="440" y="166" class="small">Появилась партия отзывов</text>
+  <line x1="400" y1="184" x2="400" y2="205" class="line"/>
+  <rect x="300" y="205" width="200" height="62" rx="8" class="box"/>
+  <text x="400" y="231" text-anchor="middle" class="text">Выбрать товар</text>
+  <text x="400" y="251" text-anchor="middle" class="text">и период</text>
+  <line x1="400" y1="267" x2="400" y2="290" class="line"/>
+  <rect x="285" y="290" width="230" height="72" rx="8" class="box"/>
+  <text x="400" y="318" text-anchor="middle" class="text">Собрать список</text>
+  <text x="400" y="340" text-anchor="middle" class="small">отзывы + исходные ID</text>
+  <path d="M515 326 H650" class="line"/>
+  <path d="M625 300 h55 l15 26 -15 26 h-55 l-15-26z" class="artifact"/>
+  <text x="652" y="322" text-anchor="middle" class="small">Партия</text>
+  <text x="652" y="340" text-anchor="middle" class="small">с ID</text>
+  <line x1="400" y1="362" x2="400" y2="390" class="line"/>
+  <rect x="285" y="390" width="230" height="72" rx="8" class="box"/>
+  <text x="400" y="418" text-anchor="middle" class="text">Прочитать отзывы</text>
+  <text x="400" y="440" text-anchor="middle" class="text">и сгруппировать темы</text>
+  <path d="M515 426 H650" class="line"/>
+  <path d="M625 400 h55 l15 26 -15 26 h-55 l-15-26z" class="artifact"/>
+  <text x="652" y="422" text-anchor="middle" class="small">Темы</text>
+  <text x="652" y="440" text-anchor="middle" class="small">и примеры</text>
+  <line x1="400" y1="462" x2="400" y2="490" class="line"/>
+  <polygon points="400,490 455,535 400,580 345,535" class="gateway"/>
+  <text x="400" y="531" text-anchor="middle" class="small">Текст</text>
+  <text x="400" y="549" text-anchor="middle" class="small">неоднозначен?</text>
+  <path d="M345 535 H200 V610" class="line"/>
+  <text x="253" y="523" class="small">Да</text>
+  <rect x="95" y="610" width="210" height="65" rx="8" class="box"/>
+  <text x="200" y="636" text-anchor="middle" class="text">Отметить сомнение</text>
+  <text x="200" y="656" text-anchor="middle" class="small">и сохранить примеры</text>
+  <path d="M455 535 H610 V610" class="line"/>
+  <text x="535" y="523" class="small">Нет</text>
+  <rect x="505" y="610" width="210" height="65" rx="8" class="box"/>
+  <text x="610" y="648" text-anchor="middle" class="text">Добавить отзыв в тему</text>
+  <path d="M305 642 H505" class="line"/>
+  <path d="M610 675 V700 H400 V735" class="line"/>
+  <polygon points="400,735 455,780 400,825 345,780" class="gateway"/>
+  <text x="400" y="776" text-anchor="middle" class="small">Все отзывы</text>
+  <text x="400" y="794" text-anchor="middle" class="small">обработаны?</text>
+  <path d="M345 780 H70 V426 H285" class="line"/>
+  <text x="113" y="766" class="small">Нет: следующий отзыв</text>
+  <line x1="400" y1="825" x2="400" y2="860" class="line"/>
+  <text x="414" y="848" class="small">Да</text>
+  <rect x="275" y="860" width="250" height="72" rx="8" class="box"/>
+  <text x="400" y="888" text-anchor="middle" class="text">Оценить частоту</text>
+  <text x="400" y="910" text-anchor="middle" class="text">и возможную тяжесть</text>
+  <path d="M525 896 H650" class="line"/>
+  <path d="M625 870 h55 l15 26 -15 26 h-55 l-15-26z" class="artifact"/>
+  <text x="652" y="892" text-anchor="middle" class="small">Приоритет</text>
+  <text x="652" y="910" text-anchor="middle" class="small">+ основания</text>
+  <line x1="400" y1="932" x2="400" y2="960" class="line"/>
+  <polygon points="400,960 455,1005 400,1050 345,1005" class="gateway"/>
+  <text x="400" y="1001" text-anchor="middle" class="small">Есть риск</text>
+  <text x="400" y="1019" text-anchor="middle" class="small">или инцидент?</text>
+  <path d="M345 1005 H200 V1080" class="line"/>
+  <text x="250" y="993" class="small">Да</text>
+  <rect x="95" y="1080" width="210" height="64" rx="8" class="box"/>
+  <text x="200" y="1106" text-anchor="middle" class="text">Выделить серьезную</text>
+  <text x="200" y="1126" text-anchor="middle" class="small">проблему отдельно</text>
+  <path d="M455 1005 H610 V1080" class="line"/>
+  <text x="545" y="993" class="small">Нет</text>
+  <rect x="505" y="1080" width="210" height="64" rx="8" class="box"/>
+  <text x="610" y="1118" text-anchor="middle" class="text">Обычный приоритет</text>
+  <path d="M200 1144 V1180 H400 V1200" class="line"/>
+  <path d="M610 1144 V1180 H400 V1200" class="line"/>
+  <rect x="280" y="1200" width="240" height="64" rx="8" class="box"/>
+  <text x="400" y="1226" text-anchor="middle" class="text">Назначить проверку</text>
+  <text x="400" y="1246" text-anchor="middle" class="small">ответственный + действие</text>
+  <path d="M520 1232 H650" class="line"/>
+  <path d="M625 1206 h55 l15 26 -15 26 h-55 l-15-26z" class="artifact"/>
+  <text x="652" y="1228" text-anchor="middle" class="small">Задача</text>
+  <text x="652" y="1246" text-anchor="middle" class="small">ответственному</text>
+  <line x1="400" y1="1264" x2="400" y2="1290" class="line"/>
+  <polygon points="400,1290 455,1335 400,1380 345,1335" class="gateway"/>
+  <text x="400" y="1331" text-anchor="middle" class="small">Нужен публичный</text>
+  <text x="400" y="1349" text-anchor="middle" class="small">ответ?</text>
+  <path d="M345 1335 H200 V1410" class="line"/>
+  <text x="250" y="1323" class="small">Нет</text>
+  <circle cx="200" cy="1440" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="200" y="1446" text-anchor="middle" class="text">E</text>
+  <text x="238" y="1446" class="small">Задача записана</text>
+  <path d="M455 1335 H950 V1410" class="line"/>
+  <text x="530" y="1323" class="small">Да</text>
+  <rect x="850" y="1410" width="230" height="64" rx="8" class="box"/>
+  <text x="965" y="1436" text-anchor="middle" class="text">Подготовить</text>
+  <text x="965" y="1456" text-anchor="middle" class="text">черновик ответа</text>
+  <path d="M850 1442 H700 V1510" class="line"/>
+  <polygon points="700,1510 755,1555 700,1600 645,1555" class="gateway"/>
+  <text x="700" y="1551" text-anchor="middle" class="small">Менеджер</text>
+  <text x="700" y="1569" text-anchor="middle" class="small">подтверждает?</text>
+  <path d="M755 1555 H965 V1510" class="line"/>
+  <text x="830" y="1543" class="small">Нет: исправить</text>
+  <rect x="850" y="1480" width="230" height="55" rx="8" class="box"/>
+  <text x="965" y="1503" text-anchor="middle" class="text">Поддержка исправляет</text>
+  <text x="965" y="1522" text-anchor="middle" class="small">черновик, затем повторная проверка</text>
+  <path d="M850 1508 H810 V1555 H755" class="line"/>
+  <path d="M700 1600 V1630 H400 V1660" class="line"/>
+  <text x="713" y="1623" class="small">Да</text>
+  <rect x="280" y="1660" width="240" height="55" rx="8" class="box"/>
+  <text x="400" y="1683" text-anchor="middle" class="text">Передать одобренный</text>
+  <text x="400" y="1702" text-anchor="middle" class="small">черновик человеку</text>
+  <path d="M520 1687 H760" class="line"/>
+  <circle cx="784" cy="1687" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="784" y="1693" text-anchor="middle" class="text">E</text>
+  <text x="784" y="1648" text-anchor="middle" class="small">вне границы</text>
+  <path d="M520 1668 H1128 V1630 H1260" class="messageLine"/>
+  <text x="850" y="1676" class="small">Одобренный черновик</text>
+  <rect x="1150" y="1580" width="230" height="100" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1265" y="1620" text-anchor="middle" class="text">Человек публикует</text>
+  <text x="1265" y="1643" text-anchor="middle" class="small">во внешнем кабинете</text>
+  <text x="36" y="1728" class="small">Документы справа от задач показывают передачу артефактов; пунктир — передача во внешнюю систему. Публикация вне границы анализа.</text>
+</svg>

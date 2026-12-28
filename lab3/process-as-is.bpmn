@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  id="Definitions_AIReview"
+  targetNamespace="http://bpmn.io/schema/bpmn"
+  exporter="Copilot"
+  exporterVersion="1.0">
+  <bpmn:process id="Process_AsIs" name="Ручной разбор отзывов как есть" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_SellerTeam">
+      <bpmn:lane id="Lane_Manager" name="Менеджер продавца">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Select</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Group</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Unclear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Unclear</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Add</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_All</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Assess</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Risk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Severe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Normal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Assign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Answer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Publish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Task</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Publish</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Support" name="Сотрудник поддержки">
+        <bpmn:flowNodeRef>Task_Draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Revise</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Появилась партия отзывов" />
+    <bpmn:task id="Task_Select" name="Выбрать товар и период" />
+    <bpmn:task id="Task_Collect" name="Собрать рабочий список и исходные ID" />
+    <bpmn:task id="Task_Group" name="Объединить отзывы по смыслу" />
+    <bpmn:exclusiveGateway id="Gateway_Unclear" name="Текст неоднозначен?" />
+    <bpmn:task id="Task_Unclear" name="Отметить неопределенность и сохранить примеры" />
+    <bpmn:task id="Task_Add" name="Добавить отзыв в тему" />
+    <bpmn:exclusiveGateway id="Gateway_All" name="Все отзывы обработаны?" />
+    <bpmn:task id="Task_Assess" name="Раздельно оценить частоту и тяжесть" />
+    <bpmn:exclusiveGateway id="Gateway_Risk" name="Есть риск или инцидент?" />
+    <bpmn:task id="Task_Severe" name="Выделить редкую серьезную проблему" />
+    <bpmn:task id="Task_Normal" name="Сформировать обычный приоритет" />
+    <bpmn:task id="Task_Assign" name="Назначить проверку и ответственного" />
+    <bpmn:exclusiveGateway id="Gateway_Answer" name="Нужен публичный ответ?" />
+    <bpmn:task id="Task_Draft" name="Подготовить черновик ответа" />
+    <bpmn:exclusiveGateway id="Gateway_Approved" name="Менеджер подтверждает?" />
+    <bpmn:task id="Task_Revise" name="Исправить или отклонить черновик" />
+    <bpmn:task id="Task_Publish" name="Передать черновик человеку для публикации" />
+    <bpmn:endEvent id="End_Task" name="Задача записана" />
+    <bpmn:endEvent id="End_Publish" name="Публикация вне границы системы" />
+
+    <bpmn:dataObject id="DataObject_ReviewBatch" name="Партия отзывов с исходными ID" />
+    <bpmn:dataObjectReference id="DataRef_ReviewBatch" dataObjectRef="DataObject_ReviewBatch" name="Партия отзывов и ID" />
+    <bpmn:dataObject id="DataObject_Topics" name="Темы с примерами и неопределенностью" />
+    <bpmn:dataObjectReference id="DataRef_Topics" dataObjectRef="DataObject_Topics" name="Темы и примеры отзывов" />
+    <bpmn:dataObject id="DataObject_Priority" name="Список проблем с частотой и тяжестью" />
+    <bpmn:dataObjectReference id="DataRef_Priority" dataObjectRef="DataObject_Priority" name="Приоритет и основания" />
+    <bpmn:dataObject id="DataObject_Action" name="Задача с ответственным и следующим шагом" />
+    <bpmn:dataObjectReference id="DataRef_Action" dataObjectRef="DataObject_Action" name="Задача и ответственный" />
+    <bpmn:dataObject id="DataObject_Draft" name="Черновик ответа" />
+    <bpmn:dataObjectReference id="DataRef_Draft" dataObjectRef="DataObject_Draft" name="Проверенный черновик" />
+
+    <bpmn:association id="Association_ReviewBatch" associationDirection="One">
+      <bpmn:sourceRef>Task_Collect</bpmn:sourceRef>
+      <bpmn:targetRef>DataRef_ReviewBatch</bpmn:targetRef>
+    </bpmn:association>
+    <bpmn:association id="Association_Topics" associationDirection="One">
+      <bpmn:sourceRef>Task_Group</bpmn:sourceRef>
+      <bpmn:targetRef>DataRef_Topics</bpmn:targetRef>
+    </bpmn:association>
+    <bpmn:association id="Association_Priority" associationDirection="One">
+      <bpmn:sourceRef>Task_Assess</bpmn:sourceRef>
+      <bpmn:targetRef>DataRef_Priority</bpmn:targetRef>
+    </bpmn:association>
+    <bpmn:association id="Association_Action" associationDirection="One">
+      <bpmn:sourceRef>Task_Assign</bpmn:sourceRef>
+      <bpmn:targetRef>DataRef_Action</bpmn:targetRef>
+    </bpmn:association>
+    <bpmn:association id="Association_Draft" associationDirection="One">
+      <bpmn:sourceRef>Task_Draft</bpmn:sourceRef>
+      <bpmn:targetRef>DataRef_Draft</bpmn:targetRef>
+    </bpmn:association>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Task_Select" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Select" targetRef="Task_Collect" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_Collect" targetRef="Task_Group" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_Group" targetRef="Gateway_Unclear" />
+    <bpmn:sequenceFlow id="Flow_5" name="Да" sourceRef="Gateway_Unclear" targetRef="Task_Unclear" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_Unclear" targetRef="Task_Add" />
+    <bpmn:sequenceFlow id="Flow_7" name="Нет" sourceRef="Gateway_Unclear" targetRef="Task_Add" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_Add" targetRef="Gateway_All" />
+    <bpmn:sequenceFlow id="Flow_9" name="Нет" sourceRef="Gateway_All" targetRef="Task_Group" />
+    <bpmn:sequenceFlow id="Flow_10" name="Да" sourceRef="Gateway_All" targetRef="Task_Assess" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_Assess" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_12" name="Да" sourceRef="Gateway_Risk" targetRef="Task_Severe" />
+    <bpmn:sequenceFlow id="Flow_13" name="Нет" sourceRef="Gateway_Risk" targetRef="Task_Normal" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Task_Severe" targetRef="Task_Assign" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Task_Normal" targetRef="Task_Assign" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Task_Assign" targetRef="Gateway_Answer" />
+    <bpmn:sequenceFlow id="Flow_17" name="Нет" sourceRef="Gateway_Answer" targetRef="End_Task" />
+    <bpmn:sequenceFlow id="Flow_18" name="Да" sourceRef="Gateway_Answer" targetRef="Task_Draft" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Task_Draft" targetRef="Gateway_Approved" />
+    <bpmn:sequenceFlow id="Flow_20" name="Нет" sourceRef="Gateway_Approved" targetRef="Task_Revise" />
+    <bpmn:sequenceFlow id="Flow_21" sourceRef="Task_Revise" targetRef="Task_Draft" />
+    <bpmn:sequenceFlow id="Flow_22" name="Да" sourceRef="Gateway_Approved" targetRef="Task_Publish" />
+    <bpmn:sequenceFlow id="Flow_23" sourceRef="Task_Publish" targetRef="End_Publish" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collaboration_AsIs">
+    <bpmn:participant id="Participant_SellerTeam" name="Команда продавца" processRef="Process_AsIs" />
+    <bpmn:participant id="Participant_Marketplace" name="Внешняя публикация человеком в кабинете" />
+    <bpmn:messageFlow id="MessageFlow_Publication" name="Одобренный черновик передан человеку" sourceRef="Task_Publish" targetRef="Participant_Marketplace" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_AsIs">
+      <bpmndi:BPMNShape id="Shape_SellerTeam" bpmnElement="Participant_SellerTeam" isHorizontal="true">
+        <dc:Bounds x="30" y="85" width="1090" height="1620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ManagerLane" bpmnElement="Lane_Manager" isHorizontal="false">
+        <dc:Bounds x="30" y="85" width="790" height="1620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SupportLane" bpmnElement="Lane_Support" isHorizontal="false">
+        <dc:Bounds x="820" y="85" width="300" height="1620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Marketplace" bpmnElement="Participant_Marketplace" isHorizontal="true">
+        <dc:Bounds x="1120" y="85" width="290" height="1620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="376" y="136" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Select" bpmnElement="Task_Select">
+        <dc:Bounds x="300" y="205" width="200" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Collect" bpmnElement="Task_Collect">
+        <dc:Bounds x="285" y="290" width="230" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Group" bpmnElement="Task_Group">
+        <dc:Bounds x="285" y="390" width="230" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_UnclearGateway" bpmnElement="Gateway_Unclear">
+        <dc:Bounds x="345" y="490" width="110" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Unclear" bpmnElement="Task_Unclear">
+        <dc:Bounds x="95" y="610" width="210" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Add" bpmnElement="Task_Add">
+        <dc:Bounds x="505" y="610" width="210" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_AllGateway" bpmnElement="Gateway_All">
+        <dc:Bounds x="345" y="735" width="110" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Assess" bpmnElement="Task_Assess">
+        <dc:Bounds x="275" y="860" width="250" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_RiskGateway" bpmnElement="Gateway_Risk">
+        <dc:Bounds x="345" y="960" width="110" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Severe" bpmnElement="Task_Severe">
+        <dc:Bounds x="95" y="1080" width="210" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Normal" bpmnElement="Task_Normal">
+        <dc:Bounds x="505" y="1080" width="210" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Assign" bpmnElement="Task_Assign">
+        <dc:Bounds x="280" y="1200" width="240" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_AnswerGateway" bpmnElement="Gateway_Answer">
+        <dc:Bounds x="345" y="1290" width="110" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndTask" bpmnElement="End_Task">
+        <dc:Bounds x="176" y="1416" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Draft" bpmnElement="Task_Draft">
+        <dc:Bounds x="850" y="1410" width="230" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ApprovedGateway" bpmnElement="Gateway_Approved">
+        <dc:Bounds x="645" y="1510" width="110" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Revise" bpmnElement="Task_Revise">
+        <dc:Bounds x="850" y="1480" width="230" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Publish" bpmnElement="Task_Publish">
+        <dc:Bounds x="280" y="1660" width="240" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndPublish" bpmnElement="End_Publish">
+        <dc:Bounds x="760" y="1663" width="48" height="48" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ReviewBatch" bpmnElement="DataRef_ReviewBatch">
+        <dc:Bounds x="625" y="300" width="70" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Topics" bpmnElement="DataRef_Topics">
+        <dc:Bounds x="625" y="400" width="70" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Priority" bpmnElement="DataRef_Priority">
+        <dc:Bounds x="625" y="870" width="70" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Action" bpmnElement="DataRef_Action">
+        <dc:Bounds x="625" y="1206" width="70" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DraftData" bpmnElement="DataRef_Draft">
+        <dc:Bounds x="1070" y="1416" width="40" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="400" y="184" />
+        <di:waypoint x="400" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="400" y="267" />
+        <di:waypoint x="400" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="400" y="362" />
+        <di:waypoint x="400" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="400" y="462" />
+        <di:waypoint x="400" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="345" y="535" />
+        <di:waypoint x="200" y="535" />
+        <di:waypoint x="200" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="305" y="642" />
+        <di:waypoint x="505" y="642" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="455" y="535" />
+        <di:waypoint x="610" y="535" />
+        <di:waypoint x="610" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="610" y="675" />
+        <di:waypoint x="610" y="780" />
+        <di:waypoint x="455" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="345" y="780" />
+        <di:waypoint x="70" y="780" />
+        <di:waypoint x="70" y="426" />
+        <di:waypoint x="285" y="426" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="400" y="825" />
+        <di:waypoint x="400" y="860" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="400" y="932" />
+        <di:waypoint x="400" y="960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_12" bpmnElement="Flow_12">
+        <di:waypoint x="345" y="1005" />
+        <di:waypoint x="200" y="1005" />
+        <di:waypoint x="200" y="1080" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_13" bpmnElement="Flow_13">
+        <di:waypoint x="455" y="1005" />
+        <di:waypoint x="610" y="1005" />
+        <di:waypoint x="610" y="1080" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_14" bpmnElement="Flow_14">
+        <di:waypoint x="200" y="1144" />
+        <di:waypoint x="200" y="1180" />
+        <di:waypoint x="400" y="1180" />
+        <di:waypoint x="400" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_15" bpmnElement="Flow_15">
+        <di:waypoint x="610" y="1144" />
+        <di:waypoint x="610" y="1180" />
+        <di:waypoint x="400" y="1180" />
+        <di:waypoint x="400" y="1200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_16" bpmnElement="Flow_16">
+        <di:waypoint x="400" y="1264" />
+        <di:waypoint x="400" y="1290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_17" bpmnElement="Flow_17">
+        <di:waypoint x="345" y="1335" />
+        <di:waypoint x="200" y="1335" />
+        <di:waypoint x="200" y="1416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_18" bpmnElement="Flow_18">
+        <di:waypoint x="455" y="1335" />
+        <di:waypoint x="965" y="1335" />
+        <di:waypoint x="965" y="1410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_19" bpmnElement="Flow_19">
+        <di:waypoint x="850" y="1442" />
+        <di:waypoint x="700" y="1442" />
+        <di:waypoint x="700" y="1510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_20" bpmnElement="Flow_20">
+        <di:waypoint x="755" y="1555" />
+        <di:waypoint x="850" y="1510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_21" bpmnElement="Flow_21">
+        <di:waypoint x="850" y="1507" />
+        <di:waypoint x="810" y="1507" />
+        <di:waypoint x="810" y="1400" />
+        <di:waypoint x="965" y="1400" />
+        <di:waypoint x="965" y="1410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_22" bpmnElement="Flow_22">
+        <di:waypoint x="700" y="1600" />
+        <di:waypoint x="700" y="1630" />
+        <di:waypoint x="400" y="1630" />
+        <di:waypoint x="400" y="1660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_23" bpmnElement="Flow_23">
+        <di:waypoint x="520" y="1687" />
+        <di:waypoint x="760" y="1687" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_MessageFlow_Publication" bpmnElement="MessageFlow_Publication">
+        <di:waypoint x="520" y="1668" />
+        <di:waypoint x="1080" y="1668" />
+        <di:waypoint x="1080" y="1630" />
+        <di:waypoint x="1120" y="1630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Association_ReviewBatch" bpmnElement="Association_ReviewBatch">
+        <di:waypoint x="515" y="326" />
+        <di:waypoint x="625" y="326" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Association_Topics" bpmnElement="Association_Topics">
+        <di:waypoint x="515" y="426" />
+        <di:waypoint x="625" y="426" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Association_Priority" bpmnElement="Association_Priority">
+        <di:waypoint x="525" y="896" />
+        <di:waypoint x="625" y="896" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Association_Action" bpmnElement="Association_Action">
+        <di:waypoint x="520" y="1232" />
+        <di:waypoint x="625" y="1232" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Association_Draft" bpmnElement="Association_Draft">
+        <di:waypoint x="1080" y="1442" />
+        <di:waypoint x="1090" y="1442" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
